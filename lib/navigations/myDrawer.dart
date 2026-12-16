@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../screens/catalogoPeliculas.dart';
 import '../screens/inicio.dart';
 import '../screens/registro.dart';
+
 import '../screens/reproduccionPeliculas.dart';
 
 const fondo = Color(0xFF090B14);

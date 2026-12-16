@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'registro.dart';
 
 class Inicio extends StatelessWidget {
@@ -60,82 +59,136 @@ class Inicio extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF7C3AED),
-                  foregroundColor: texto,
-                  padding: const EdgeInsets.all(16),
-                  textStyle: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: const BorderSide(color: acento),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => Scaffold(
-                        appBar: AppBar(
-                          title: const Text('Registro'),
-                          backgroundColor: const Color(0xFF090B14),
-                          foregroundColor: texto,
-                        ),
-                        backgroundColor: const Color(0xFF090B14),
-                        body: const Registro(),
-                      ),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.person_add_outlined),
-                label: const Text('Registrarse'),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: const Color(0xFF141725),
-                  foregroundColor: texto,
-                  padding: const EdgeInsets.all(16),
-                  side: const BorderSide(color: acento),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                      backgroundColor: const Color(0xFF141725),
-                      title: const Text(
-                        'Iniciar sesión',
-                        style: TextStyle(color: texto),
-                      ),
-                      content: const Text(
-                        'El acceso a cuentas aún no está disponible.',
-                        style: TextStyle(color: Color(0xFFA1A1B5)),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text(
-                            'Cerrar',
-                            style: TextStyle(color: texto),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.login_outlined, color: acento),
-                label: const Text('Iniciar sesión'),
-              ),
-              const SizedBox(height: 16),
+              const _FormularioAcceso(),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FormularioAcceso extends StatefulWidget {
+  const _FormularioAcceso();
+
+  @override
+  State<_FormularioAcceso> createState() => _FormularioAccesoState();
+}
+
+class _FormularioAccesoState extends State<_FormularioAcceso> {
+  final correo = TextEditingController();
+  final clave = TextEditingController();
+
+  String mensaje = '';
+
+  @override
+  void dispose() {
+    correo.dispose();
+    clave.dispose();
+    super.dispose();
+  }
+
+  void enviar() {
+    final email = correo.text.trim().toLowerCase();
+    final password = clave.text;
+    setState(() {
+      if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+        mensaje = 'Ingresa un correo válido.';
+      } else if (password.isEmpty) {
+        mensaje = 'Ingresa tu contraseña.';
+      } else {
+        mensaje = 'El inicio de sesión aún no está conectado al servidor.';
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const texto = Color(0xFFF8FAFC);
+    const acento = Color(0xFFA855F7);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: correo,
+          keyboardType: TextInputType.emailAddress,
+          style: const TextStyle(color: texto),
+          decoration: campo('Correo electrónico', Icons.email_outlined),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: clave,
+          obscureText: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          style: const TextStyle(color: texto),
+          decoration: campo('Contraseña', Icons.lock_outline),
+          onSubmitted: (_) => enviar(),
+        ),
+        if (mensaje.isNotEmpty)
+          Text(mensaje, style: const TextStyle(color: texto, fontSize: 14)),
+        const SizedBox(height: 16),
+        ElevatedButton.icon(
+          onPressed: enviar,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF7C3AED),
+            foregroundColor: texto,
+            padding: const EdgeInsets.all(16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: acento),
+            ),
+          ),
+          icon: const Icon(Icons.login_outlined),
+          label: const Text('Iniciar sesión'),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: texto,
+            side: const BorderSide(color: acento),
+            padding: const EdgeInsets.all(16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Scaffold(
+                  backgroundColor: const Color(0xFF090B14),
+                  appBar: AppBar(
+                    title: const Text('Registro'),
+                    backgroundColor: const Color(0xFF090B14),
+                    foregroundColor: texto,
+                  ),
+                  body: const Registro(),
+                ),
+              ),
+            );
+          },
+          child: const Text('Registrarse'),
+        ),
+      ],
+    );
+  }
+
+  InputDecoration campo(String nombre, IconData icono) {
+    return InputDecoration(
+      labelText: nombre,
+      labelStyle: const TextStyle(color: Color(0xFFA1A1B5)),
+      prefixIcon: Icon(icono, color: const Color(0xFFA855F7)),
+      filled: true,
+      fillColor: const Color(0xFF141725),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFF303348)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFFA855F7)),
       ),
     );
   }
