@@ -4,6 +4,19 @@ import 'package:streaming/main.dart';
 import 'package:streaming/navigations/myDrawer.dart';
 
 void main() {
+  testWidgets('Inicio centra la bienvenida y el formulario en el móvil', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(412, 915));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const MainApp());
+    final arriba = tester.getTopLeft(find.byIcon(Icons.play_arrow_outlined));
+    final abajo = tester.getBottomLeft(
+      find.widgetWithText(OutlinedButton, 'Registrarse'),
+    );
+    expect((arriba.dy + abajo.dy) / 2, closeTo(457.5, 1));
+    expect(tester.getCenter(find.byType(TextField).first).dx, closeTo(206, 1));
+  });
   testWidgets('Inicio permite ir a Registro y volver al formulario', (
     tester,
   ) async {

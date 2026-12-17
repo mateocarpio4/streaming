@@ -16,9 +16,20 @@ void main() {
       tester.getTopLeft(find.byType(Image).first).dy,
       tester.getTopLeft(find.byType(Image).at(1)).dy,
     );
+    await tester.tap(find.text('Estrenos'));
+    await tester.pumpAndSettle();
+    expect(find.text('Avengers: Doomsday'), findsOneWidget);
+    expect(find.text('Duna: Parte tres'), findsOneWidget);
+    await tester.ensureVisible(find.widgetWithText(TextButton, 'Terror'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Terror'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsNWidgets(6));
     await tester.drag(find.byType(ListView), const Offset(0, -950));
     await tester.pumpAndSettle();
-    expect(find.text('El caballero de la noche').hitTestable(), findsOneWidget);
+    expect(find.text('Sonríe').hitTestable(), findsOneWidget);
+    await tester.ensureVisible(find.widgetWithText(TextButton, 'Populares'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Populares'));
     await tester.pumpAndSettle();
     expect(find.byType(Image), findsNWidgets(2));
@@ -31,3 +42,4 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
   });
 }
+

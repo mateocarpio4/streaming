@@ -30,10 +30,12 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
 
   @override
   Widget build(BuildContext context) {
+    final enInicio = actual == Seccion.inicio;
     return Scaffold(
+      extendBodyBehindAppBar: enInicio,
       backgroundColor: fondo,
       appBar: AppBar(
-        backgroundColor: fondo,
+        backgroundColor: enInicio ? Colors.transparent : fondo,
         foregroundColor: texto,
         title: Text(
           actual.titulo,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'registro.dart';
 
 class Inicio extends StatelessWidget {
@@ -9,58 +10,66 @@ class Inicio extends StatelessWidget {
     const texto = Color(0xFFF8FAFC);
     const acento = Color(0xFFA855F7);
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFF303348)),
-            gradient: const LinearGradient(
-              begin: Alignment.bottomLeft,
-              end: Alignment.topRight,
-              colors: [Color(0xFF141725), Color(0xFF4C1D95)],
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 16),
-              const Icon(Icons.play_arrow_outlined, color: acento, size: 64),
-              const Text.rich(
-                TextSpan(
-                  text: '¡Bienvenido a ',
-                  children: [
-                    TextSpan(text: 'Cine'),
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.bottomLeft,
+          end: Alignment.topRight,
+          colors: [Color(0xFF141725), Color(0xFF4C1D95)],
+        ),
+      ),
+      child: SafeArea(
+        minimum: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).top),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Icon(
+                    Icons.play_arrow_outlined,
+                    color: acento,
+                    size: 64,
+                  ),
+                  const Text.rich(
                     TextSpan(
-                      text: 'App',
-                      style: TextStyle(color: acento),
+                      text: '¡Bienvenido a ',
+                      children: [
+                        TextSpan(text: 'Cine'),
+                        TextSpan(
+                          text: 'App',
+                          style: TextStyle(color: acento),
+                        ),
+                        TextSpan(text: '!'),
+                      ],
                     ),
-                    TextSpan(text: '!'),
-                  ],
-                ),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: texto,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: texto,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Explora el catálogo, descubre nuevas películas y elige qué ver hoy.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFFA1A1B5),
+                      fontSize: 14,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  const _FormularioAcceso(),
+                ],
               ),
-              const SizedBox(height: 12),
-              const Text(
-                'Explora el catálogo, descubre nuevas películas y elige qué ver hoy.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFFA1A1B5),
-                  fontSize: 14,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              const _FormularioAcceso(),
-            ],
+            ),
           ),
         ),
       ),

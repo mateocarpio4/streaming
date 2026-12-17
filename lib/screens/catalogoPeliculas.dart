@@ -15,14 +15,72 @@ class _CatalogoState extends State<Catalogopeliculas> {
   static const borde = Color(0xFF303348);
   final categorias = [
     'Cartelera',
+    'Estrenos',
+    'Terror',
     'Populares',
     'Tendencias',
     'Nuevas llegadas',
   ];
   String categoria = 'Cartelera';
 
-  // Catálogo de ejemplo con portadas de TMDB.
+  // Estrenos en cines de Guayaquil al 17/12/2026.
   final peliculas = [
+    {
+      'titulo': 'Avengers: Doomsday',
+      'categoria': 'Estrenos',
+      'datos': 'Superhéroes · 2026',
+      'portada': 'https://multicines-media-prod.x-mart.io/media/entity/get/FilmPosterGraphic/HO00001691.webp',
+      'descripcion': 'Los Vengadores unen fuerzas con los Cuatro Fantásticos y los X-Men para enfrentarse al Doctor Doom.',
+    },
+    {
+      'titulo': 'Duna: Parte tres',
+      'categoria': 'Estrenos',
+      'datos': 'Ciencia ficción · 2026',
+      'portada': 'https://supercines.dspimagenes.com/MovieImages/20261027Mov005/XXHDPI.jpg',
+      'descripcion': 'Paul Atreides enfrenta las consecuencias de su ascenso al poder mientras sus enemigos conspiran contra el imperio.',
+    },
+    {
+      'titulo': 'El conjuro',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2013',
+      'portada': 'https://images.metahub.space/poster/small/tt1457767/img',
+      'descripcion': 'Ed y Lorraine Warren investigan los sucesos que atormentan a una familia en una granja de Rhode Island.',
+    },
+    {
+      'titulo': 'It (Eso)',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2017',
+      'portada': 'https://images.metahub.space/poster/small/tt1396484/img',
+      'descripcion': 'Tras una serie de desapariciones en Derry, un grupo de amigos descubre que sus peores miedos tienen un origen común.',
+    },
+    {
+      'titulo': 'Un lugar en silencio',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2018',
+      'portada': 'https://images.metahub.space/poster/small/tt6644200/img',
+      'descripcion': 'Una familia aprende a vivir en silencio para sobrevivir a criaturas que cazan guiándose por el sonido.',
+    },
+    {
+      'titulo': '¡Huye!',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2017',
+      'portada': 'https://images.metahub.space/poster/small/tt5052448/img',
+      'descripcion': 'Chris visita por primera vez a la familia de su novia y empieza a sospechar que su cordial bienvenida oculta algo inquietante.',
+    },
+    {
+      'titulo': 'El legado del diablo',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2018',
+      'portada': 'https://images.metahub.space/poster/small/tt7784604/img',
+      'descripcion': 'Tras la muerte de su madre, Annie descubre secretos familiares que amenazan a sus hijos.',
+    },
+    {
+      'titulo': 'Sonríe',
+      'categoria': 'Terror',
+      'datos': 'Terror · 2022',
+      'portada': 'https://images.metahub.space/poster/small/tt15474916/img',
+      'descripcion': 'Una psiquiatra intenta descubrir por qué una sonrisa aterradora la persigue después de presenciar una muerte.',
+    },
     {
       'titulo': 'Inception',
       'categoria': 'Populares',
@@ -71,7 +129,9 @@ class _CatalogoState extends State<Catalogopeliculas> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: Image.network(
-        'https://image.tmdb.org/t/p/w342/${pelicula['portada']}.jpg',
+        pelicula['portada']!.startsWith('https://')
+            ? pelicula['portada']!
+            : 'https://image.tmdb.org/t/p/w342/${pelicula['portada']}.jpg',
         width: ancho,
         height: ancho * 1.5,
         fit: BoxFit.cover,
@@ -125,7 +185,9 @@ class _CatalogoState extends State<Catalogopeliculas> {
 
   Widget tarjeta(Map<String, String> pelicula, double ancho) {
     final tipo = pelicula['categoria']!;
-    final color = tipo == 'Populares'
+    final color = tipo == 'Terror'
+        ? const Color(0xFFAB2449)
+        : tipo == 'Populares'
         ? const Color(0xFF7C3AED)
         : tipo == 'Tendencias'
         ? const Color(0xFFAD317B)
@@ -163,6 +225,8 @@ class _CatalogoState extends State<Catalogopeliculas> {
                   Icon(
                     tipo == 'Populares'
                         ? Icons.star_rounded
+                        : tipo == 'Terror'
+                        ? Icons.nights_stay_outlined
                         : tipo == 'Tendencias'
                         ? Icons.trending_up
                         : Icons.new_releases_outlined,
@@ -176,6 +240,10 @@ class _CatalogoState extends State<Catalogopeliculas> {
                           ? 'Tendencia'
                           : tipo == 'Populares'
                           ? 'Popular'
+                          : tipo == 'Terror'
+                          ? 'Terror'
+                          : tipo == 'Estrenos'
+                          ? 'Estreno'
                           : 'Nueva',
                       style: const TextStyle(
                         color: texto,
