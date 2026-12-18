@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:streaming/screens/catalogoPeliculas.dart';
+import 'package:streaming/screens/catalogoScreen.dart';
 
 void main() {
   testWidgets('El catálogo permite desplazarse, filtrar y ver detalles', (
