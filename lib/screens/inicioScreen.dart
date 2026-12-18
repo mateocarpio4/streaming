@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'registroScreen.dart';
+
 class Inicio extends StatelessWidget {
   const Inicio({super.key});
 
@@ -38,9 +40,9 @@ class Inicio extends StatelessWidget {
                     TextSpan(
                       text: '¡Bienvenido a ',
                       children: [
-                        TextSpan(text: 'Cine'),
+                        TextSpan(text: 'Fine'),
                         TextSpan(
-                          text: 'App',
+                          text: 'x',
                           style: TextStyle(color: acento),
                         ),
                         TextSpan(text: '!'),
@@ -143,7 +145,7 @@ class _FormularioAccesoState extends State<_FormularioAcceso> {
             foregroundColor: texto,
             padding: const EdgeInsets.all(16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(25),
               side: const BorderSide(color: acento),
             ),
           ),
@@ -157,11 +159,24 @@ class _FormularioAccesoState extends State<_FormularioAcceso> {
             side: const BorderSide(color: acento),
             padding: const EdgeInsets.all(16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(25),
             ),
           ),
           onPressed: () {
-            Navigator.pushNamed(context, '/registro');
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Scaffold(
+                  backgroundColor: const Color(0xFF090B14),
+                  appBar: AppBar(
+                    title: const Text('Registro'),
+                    backgroundColor: const Color(0xFF090B14),
+                    foregroundColor: texto,
+                  ),
+                  body: const RegistroScreen(),
+                ),
+              ),
+            );
           },
           child: const Text('Registrarse'),
         ),
@@ -177,11 +192,11 @@ class _FormularioAccesoState extends State<_FormularioAcceso> {
       filled: true,
       fillColor: const Color(0xFF141725),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(25),
         borderSide: const BorderSide(color: Color(0xFF303348)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(25),
         borderSide: const BorderSide(color: Color(0xFFA855F7)),
       ),
     );

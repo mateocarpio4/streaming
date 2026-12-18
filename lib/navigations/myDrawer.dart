@@ -1,36 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../screens/catalogoPeliculas.dart';
-import '../screens/inicio.dart';
-import '../screens/registro.dart';
+import '../screens/catalogoScreen.dart';
+import '../screens/inicioScreen.dart';
+import '../screens/registroScreen.dart';
 
-import '../screens/reproduccionPeliculas.dart';
+import '../screens/reproductorScreen.dart';
 
 const fondo = Color(0xFF090B14);
 const texto = Color(0xFFF8FAFC);
 const _acento = Color(0xFFA855F7);
 
 enum Seccion {
-  inicio('/', 'Inicio', Icons.home_outlined, Inicio()),
-  peliculas(
-    '/catalogo',
-    'Películas',
-    Icons.movie_outlined,
-    Catalogopeliculas(),
-  ),
-  reproduccion(
-    '/reproduccion',
-    'Reproducción',
-    Icons.play_circle_outline,
-    Reproduccionpeliculas(),
-  ),
-  registro('/registro', 'Registro', Icons.person_add_outlined, Registro());
+  inicio('Inicio', Icons.home_outlined, Inicio(), '/'),
+  peliculas('Películas', Icons.movie_outlined, Catalogopeliculas(), '/peliculas'),
+  reproduccion('Reproducción', Icons.play_circle_outline, ReproductorScreen(), '/reproduccion'),
+  registro('Registro', Icons.person_add_outlined, RegistroScreen(), '/registro');
 
-  const Seccion(this.ruta, this.titulo, this.icono, this.pantalla);
-  final String ruta;
+  Seccion(this.titulo, this.icono, this.pantalla, this.ruta);
+
   final String titulo;
   final IconData icono;
   final Widget pantalla;
+  final String ruta;
 }
 
 class MyDrawer extends StatelessWidget {
@@ -49,55 +40,37 @@ class MyDrawer extends StatelessWidget {
       backgroundColor: fondo,
       child: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFF303348)),
-                gradient: const LinearGradient(
+                border: Border.all(color: Color(0xFF303348)),
+                gradient: LinearGradient(
                   begin: Alignment.bottomLeft,
                   end: Alignment.topRight,
                   colors: [Color(0xFF141725), Color(0xFF4C1D95)],
                 ),
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Row(
-                    children: [
-                      Icon(Icons.play_arrow_outlined, color: _acento, size: 40),
-                      Flexible(
-                        child: Text.rich(
-                          TextSpan(
-                            text: 'Cine',
-                            children: [
-                              TextSpan(
-                                text: 'App',
-                                style: TextStyle(color: _acento),
-                              ),
-                            ],
-                          ),
-                          style: TextStyle(
-                            color: texto,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
+                  Image.asset(
+                    'assets/logo.png',
+                    width: 180,
+                    fit: BoxFit.contain,
                   ),
                   SizedBox(height: 12),
                   Text(
-                    'Descubre, busca y disfruta',
+                    'Tu reserva exclusiva de películas',
                     style: TextStyle(color: Color(0xFFA1A1B5), fontSize: 12),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            const Text(
+            SizedBox(height: 24),
+            Text(
               'Menú',
               style: TextStyle(
                 color: texto,
@@ -105,32 +78,27 @@ class MyDrawer extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             for (final seccion in Seccion.values)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
+                padding: EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   selected: actual == seccion,
-                  selectedTileColor: const Color(0xFF7C3AED),
-                  tileColor: const Color(0xFF141725),
+                  selectedTileColor: Color(0xFF7C3AED),
+                  tileColor: Color(0xFF141725),
                   selectedColor: texto,
                   iconColor: _acento,
                   textColor: texto,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                     side: BorderSide(
-                      color: actual == seccion
-                          ? _acento
-                          : const Color(0xFF303348),
+                      color: actual == seccion ? _acento : Color(0xFF303348),
                     ),
                   ),
                   leading: Icon(seccion.icono),
                   title: Text(
                     seccion.titulo,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
                   ),
                   onTap: () {
                     Navigator.pop(context);
