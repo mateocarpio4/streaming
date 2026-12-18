@@ -11,16 +11,23 @@ const texto = Color(0xFFF8FAFC);
 const _acento = Color(0xFFA855F7);
 
 enum Seccion {
-  inicio('Inicio', Icons.home_outlined, Inicio()),
-  peliculas('Películas', Icons.movie_outlined, Catalogopeliculas()),
+  inicio('/', 'Inicio', Icons.home_outlined, Inicio()),
+  peliculas(
+    '/catalogo',
+    'Películas',
+    Icons.movie_outlined,
+    Catalogopeliculas(),
+  ),
   reproduccion(
+    '/reproduccion',
     'Reproducción',
     Icons.play_circle_outline,
     Reproduccionpeliculas(),
   ),
-  registro('Registro', Icons.person_add_outlined, Registro());
+  registro('/registro', 'Registro', Icons.person_add_outlined, Registro());
 
-  const Seccion(this.titulo, this.icono, this.pantalla);
+  const Seccion(this.ruta, this.titulo, this.icono, this.pantalla);
+  final String ruta;
   final String titulo;
   final IconData icono;
   final Widget pantalla;

@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'registro.dart';
-
 class Inicio extends StatelessWidget {
   const Inicio({super.key});
 
@@ -163,20 +161,7 @@ class _FormularioAccesoState extends State<_FormularioAcceso> {
             ),
           ),
           onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => Scaffold(
-                  backgroundColor: const Color(0xFF090B14),
-                  appBar: AppBar(
-                    title: const Text('Registro'),
-                    backgroundColor: const Color(0xFF090B14),
-                    foregroundColor: texto,
-                  ),
-                  body: const Registro(),
-                ),
-              ),
-            );
+            Navigator.pushNamed(context, '/registro');
           },
           child: const Text('Registrarse'),
         ),
