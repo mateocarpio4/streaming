@@ -11,15 +11,17 @@ const texto = Color(0xFFF8FAFC);
 const _acento = Color(0xFFA855F7);
 
 enum Seccion {
-  inicio('Inicio', Icons.home_outlined, Inicio()),
-  peliculas('Películas', Icons.movie_outlined, Catalogopeliculas()),
-  reproduccion('Reproducción', Icons.play_circle_outline, ReproductorScreen()),
-  registro('Registro', Icons.person_add_outlined, RegistroScreen());
+  inicio('Inicio', Icons.home_outlined, Inicio(), '/'),
+  peliculas('Películas', Icons.movie_outlined, Catalogopeliculas(), '/peliculas'),
+  reproduccion('Reproducción', Icons.play_circle_outline, ReproductorScreen(), '/reproduccion'),
+  registro('Registro', Icons.person_add_outlined, RegistroScreen(), '/registro');
 
-  const Seccion(this.titulo, this.icono, this.pantalla);
+  Seccion(this.titulo, this.icono, this.pantalla, this.ruta);
+
   final String titulo;
   final IconData icono;
   final Widget pantalla;
+  final String ruta;
 }
 
 class MyDrawer extends StatelessWidget {

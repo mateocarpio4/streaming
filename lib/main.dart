@@ -11,23 +11,21 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: PantallaPrincipal(),
+      initialRoute: '/',
+      routes: {
+        for (final seccion in Seccion.values)
+          seccion.ruta: (context) => PantallaPrincipal(actual: seccion),
+      },
     );
   }
 }
 
-class PantallaPrincipal extends StatefulWidget {
-  const PantallaPrincipal({super.key});
+class PantallaPrincipal extends StatelessWidget {
+  const PantallaPrincipal({super.key, required this.actual});
 
-  @override
-  State<PantallaPrincipal> createState() => _PantallaPrincipalState();
-}
-
-class _PantallaPrincipalState extends State<PantallaPrincipal> {
-  Seccion actual = Seccion.inicio;
-
+  final Seccion actual;
   @override
   Widget build(BuildContext context) {
     final enInicio = actual == Seccion.inicio;
@@ -37,6 +35,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       appBar: AppBar(
         backgroundColor: enInicio ? Colors.transparent : fondo,
         foregroundColor: texto,
+        actions: [if (Navigator.canPop(context)) const BackButton()],
         title: Text(
           actual.titulo,
           style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
@@ -44,7 +43,15 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       ),
       drawer: MyDrawer(
         actual: actual,
-        onSeleccionar: (seccion) => setState(() => actual = seccion),
+        onSeleccionar: (seccion) {
+          if (seccion == Seccion.inicio) {
+            Navigator.popUntil(context, (ruta) => ruta.isFirst);
+          } else if (enInicio) {
+            Navigator.pushNamed(context, seccion.ruta);
+          } else {
+            Navigator.pushReplacementNamed(context, seccion.ruta);
+          }
+        },
       ),
       body: actual.pantalla,
     );
